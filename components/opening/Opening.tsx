@@ -30,17 +30,17 @@ export function Opening() {
   const finishLoad = () => { try { sessionStorage.setItem("preloaded", "1"); } catch {} setLoading(false); };
   const ready = loading === false;
 
-  const explore = (o: { x: number; y: number }) => { blip(880); setOrigin(o); };
+  const explore = (o: { x: number; y: number }) => { blip(880); try { sessionStorage.setItem("from-opening", "1"); } catch {} setOrigin(o); };
 
   return (
-    <main className="relative flex h-dvh min-h-[560px] flex-col overflow-hidden">
+    <main className="relative flex min-h-dvh flex-col overflow-x-clip">
       <DotField />
       <div aria-hidden className="pointer-events-none absolute top-1/2 left-1/2 size-[70vmin] -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/10 blur-[120px]" />
       <Cursor />
       <TopBar />
 
-      <section className="relative z-10 flex min-h-0 flex-1 flex-col items-center justify-center gap-[clamp(0.75rem,2.6vh,2rem)] px-5 text-center">
-        <h1 className="font-display text-[clamp(2.2rem,min(7.5vw,8.5vh),6.5rem)] leading-[0.95] font-semibold tracking-[-0.035em]">
+      <section className="relative z-10 flex flex-1 flex-col items-center justify-center gap-8 px-5 py-10 text-center sm:gap-10 sm:py-14">
+        <h1 className="font-display text-[clamp(2.4rem,7.5vw,6.5rem)] leading-[0.95] font-semibold tracking-[-0.035em]">
           {lines.map((l, i) => (
             <span key={l} className="block overflow-hidden pb-[0.08em]">
               <motion.span className="block" initial={{ y: "110%" }} animate={ready ? { y: 0 } : {}} transition={{ duration: 1, ease, delay: 0.1 + i * 0.12 }}>
@@ -62,7 +62,7 @@ export function Opening() {
         </motion.div>
       </section>
 
-      <motion.div initial={{ opacity: 0 }} animate={ready ? { opacity: 1 } : {}} transition={{ delay: 0.9 }}>
+      <motion.div className="mt-auto" initial={{ opacity: 0 }} animate={ready ? { opacity: 1 } : {}} transition={{ delay: 0.9 }}>
         <BottomBar />
       </motion.div>
 

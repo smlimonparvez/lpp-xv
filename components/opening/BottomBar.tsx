@@ -1,5 +1,4 @@
 "use client";
-import { AnimatePresence, motion } from "motion/react";
 import { Check, Mail } from "lucide-react";
 import { useEffect, useState } from "react";
 import { usePrefs } from "@/components/providers/prefs";
@@ -7,26 +6,12 @@ import { site } from "@/lib/site";
 import { GithubIcon, LinkedinIcon, XIcon } from "./BrandIcons";
 
 const fmt = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Dhaka", hour: "2-digit", minute: "2-digit" });
-const iconCls = "relative grid size-10 place-items-center rounded-full text-muted transition-colors hover:bg-fg/5 hover:text-fg";
+const pill = "group relative inline-flex h-11 items-center gap-2 rounded-full border border-line px-4 text-sm text-muted transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/60 hover:bg-accent/10 hover:text-fg focus-visible:-translate-y-0.5 focus-visible:text-fg";
 
-function Tip({ show, children }: { show: boolean; children: React.ReactNode }) {
-  return (
-    <AnimatePresence>
-      {show && (
-        <motion.span role="status" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 6 }}
-          className="pointer-events-none absolute bottom-full left-1/2 mb-2 -translate-x-1/2 rounded-md border border-line bg-surface px-2 py-1 text-xs whitespace-nowrap text-fg">
-          {children}
-        </motion.span>
-      )}
-    </AnimatePresence>
-  );
-}
-
-export function BottomBar() {
+export function BottomBar({ extra }: { extra?: React.ReactNode }) {
   const { blip } = usePrefs();
   const [time, setTime] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
-  const [hover, setHover] = useState<string | null>(null);
 
   useEffect(() => {
     const tick = () => setTime(fmt.format(new Date()));
@@ -34,7 +19,7 @@ export function BottomBar() {
   }, []);
 
   const copy = async () => {
-    try { await navigator.clipboard.writeText(site.email); setCopied(true); blip(990); setTimeout(() => setCopied(false), 1600); }
+    try { await navigator.clipboard.writeText(site.email); setCopied(true); blip(990); setTimeout(() => setCopied(false), 1800); }
     catch { location.href = `mailto:${site.email}`; }
   };
 
@@ -45,39 +30,36 @@ export function BottomBar() {
   ];
 
   return (
-    <footer className="relative z-10 px-5 pb-[max(env(safe-area-inset-bottom),12px)] sm:px-8">
-      <div aria-hidden className="h-px w-full bg-gradient-to-r from-transparent via-line to-transparent" />
-      <div className="grid grid-cols-[auto_1fr_auto] items-center gap-4 py-3 text-sm">
-        <ul className="flex items-center gap-0.5" aria-label="Social links">
+    <footer className="relative z-20 mt-auto px-5 pb-6 sm:px-8 sm:pb-8">
+      <div aria-hidden className="mb-8 h-px w-full bg-gradient-to-r from-transparent via-line to-transparent" />
+      <div className="mx-auto flex max-w-6xl flex-col items-center gap-6 md:flex-row md:justify-between">
+        <ul className="flex flex-wrap items-center justify-center gap-2.5" aria-label="Social links">
           {socials.map(({ href, label, Icon }) => (
             <li key={label}>
-              <a href={href} target="_blank" rel="noreferrer" aria-label={label} className={iconCls}
-                onPointerEnter={() => setHover(label)} onPointerLeave={() => setHover(null)} onFocus={() => setHover(label)} onBlur={() => setHover(null)}>
-                <Icon className="size-[17px]" /><Tip show={hover === label}>{label}</Tip>
+              <a href={href} target="_blank" rel="noreferrer" aria-label={label} className={pill}>
+                <Icon className="size-4 transition-transform duration-300 group-hover:scale-110" />
+                <span className="hidden sm:inline">{label}</span>
               </a>
             </li>
           ))}
           <li>
-            <button type="button" onClick={copy} aria-label={`Copy email ${site.email}`} className={iconCls}
-              onPointerEnter={() => setHover("mail")} onPointerLeave={() => setHover(null)}>
-              {copied ? <Check className="size-[18px] text-ok" /> : <Mail className="size-[18px]" />}
-              <Tip show={copied || hover === "mail"}>{copied ? "Email copied" : "Copy email"}</Tip>
+            <button type="button" onClick={copy} className={pill} aria-label={`Copy email ${site.email}`}>
+              {copied ? <Check className="size-4 text-ok" /> : <Mail className="size-4 transition-transform duration-300 group-hover:scale-110" />}
+              <span>{copied ? "Copied" : "Copy email"}</span>
             </button>
           </li>
         </ul>
 
-        <p className="hidden min-w-0 items-center justify-center gap-2 truncate text-muted lg:flex">
-          <span className="rounded-full border border-line px-2 py-0.5 text-[11px] font-medium tracking-wider text-accent uppercase">Now</span>
-          <span className="truncate">{site.now.label}, <span className="text-fg">{site.now.place}</span></span>
-        </p>
+        {extra}
 
-        <p className="flex items-center justify-end gap-2.5 text-muted">
+        <p className="flex items-center gap-3 text-sm text-muted">
           <span className="relative flex size-2"><span className="absolute inset-0 animate-ping rounded-full bg-ok/60" /><span className="relative size-2 rounded-full bg-ok" /></span>
-          <span className="hidden sm:inline">Open to collaborate</span>
-          <span className="hidden text-line sm:inline">/</span>
-          <span className="tabular-nums">Dhaka <span className="text-fg">{time ?? "--:--"}</span> <span className="hidden md:inline">GMT+6</span></span>
+          <span>Open to collaborate</span>
+          <span aria-hidden className="h-3 w-px bg-line" />
+          <span className="tabular-nums">Dhaka <span className="text-fg">{time ?? "--:--"}</span></span>
         </p>
       </div>
+      <p className="mt-8 text-center text-xs text-muted/70">© {new Date().getFullYear()} {site.name}</p>
     </footer>
   );
 }

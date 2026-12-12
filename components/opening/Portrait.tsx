@@ -29,7 +29,7 @@ export function Portrait({ ready }: { ready: boolean }) {
       initial={{ opacity: 0, scale: 0.85, filter: "blur(12px)" }}
       animate={ready ? { opacity: 1, scale: 1, filter: "blur(0px)" } : {}}
       transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1], delay: 0.15 }}
-      className="relative mx-auto aspect-square w-[min(64vw,34vh,360px)]">
+      className="relative mx-auto aspect-square w-[min(70vw,340px)] sm:w-[360px] lg:w-[400px]">
       <div className="blob absolute inset-[13%] overflow-hidden bg-surface shadow-[0_0_80px_-20px_var(--accent)]">
         <Image src="/limon.webp" alt="Portrait of S M Limon Parvez" fill priority sizes="360px" className="object-cover object-[50%_25%] scale-110" />
       </div>

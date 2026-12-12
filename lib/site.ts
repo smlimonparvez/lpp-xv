@@ -6,13 +6,13 @@ export const site = {
   linkedin: "https://www.linkedin.com/in/smlimonparvez",
   x: "https://x.com/smlimonparvez",
   roles: ["Developer", "Researcher", "Founder", "Educator"],
-  now: { label: "M.A. Social and Cultural Anthropology", place: "University of Cologne" },
-  paths: [
-    { n: "01", title: "Developer", href: "/hub#developer" },
-    { n: "02", title: "Academic and research", href: "/hub#research" },
-    { n: "03", title: "Entrepreneur", href: "/hub#entrepreneur" },
-    { n: "04", title: "Educator and social", href: "/hub#educator" },
+  journeys: [
+    { n: "01", slug: "developer", title: "Developer", icon: "code", line: "Full-stack products with Next.js, Node and PostgreSQL.", stats: [["40", "repos"], ["1.8", "yrs pro"], ["20+", "tools"]], tags: ["Next.js", "TypeScript", "Node.js", "PostgreSQL", "Go"] },
+    { n: "02", slug: "research", title: "Academic and research", icon: "school", line: "Folklore studies, now social and cultural anthropology at Cologne.", stats: [["BSS", "Folklore"], ["MSS", "Folklore"], ["M.A.", "Cologne"]], tags: ["Folklore", "Anthropology", "Folk media"] },
+    { n: "03", slug: "entrepreneur", title: "Entrepreneur", icon: "rocket", line: "Websites and e-commerce for clients, built at Xenone Studio.", stats: [["Web", "agency"], ["Woo", "Commerce"], ["MERN", "builds"]], tags: ["WordPress", "WooCommerce", "React", "MongoDB"] },
+    { n: "04", slug: "educator", title: "Educator and social", icon: "heart", line: "Sharing what I learn about code, culture and communication.", stats: [["Folk", "media"], ["Comm.", "& dev"], ["More", "soon"]], tags: ["Teaching", "Communication", "Community"] },
   ],
+  get paths() { return this.journeys.map((j) => ({ n: j.n, title: j.title, href: `/journey/${j.slug}` })); },
   // From LinkedIn export — used by later pages.
   experience: [
     { role: "Full-Stack Developer", org: "Xenone Studio", period: "Apr 2024 – Dec 2025", place: "Dhaka" },
